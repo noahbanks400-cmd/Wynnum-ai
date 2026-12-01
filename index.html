@@ -1,1 +1,224 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103c2c">
+<title>Wynnum AI</title>
+<style>
+:root {
+  --green:#123f30;
+  --green2:#1c6347;
+  --light:#eaf4ee;
+  --bg:#f5f8f6;
+  --text:#172820;
+  --muted:#718078;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  height:100dvh;
+  overflow:hidden;
+}
+.app {display:flex;height:100dvh}
+.sidebar {
+  width:270px;
+  background:#103c2c;
+  color:white;
+  padding:20px 15px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+}
+.brand {display:flex;align-items:center;gap:12px;padding:8px 5px 25px}
+.logo {
+  width:43px;height:43px;border:2px solid #b8d8c5;
+  border-radius:13px;display:grid;place-items:center;
+  font-weight:800;color:#d7f4df;font-size:14px;
+}
+.brand h2 {font-size:19px;margin:0}
+.brand small {color:#bad4c5}
+.new {
+  padding:13px;border:1px solid #6a8d79;
+  border-radius:11px;background:#245b42;color:white;
+  font-size:14px;font-weight:600;text-align:left;
+  cursor:pointer;margin-bottom:24px;
+}
+.section {font-size:11px;color:#a8c4b2;letter-spacing:1.5px;margin:8px}
+.nav {
+  padding:12px;border-radius:9px;margin:3px 0;
+  cursor:pointer;color:#e0eee5;font-size:14px;
+}
+.nav:hover,.nav.active {background:#2a6348}
+.sidebar-bottom {margin-top:auto;color:#c2d7ca;font-size:12px;padding:12px}
+.main {flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar {
+  height:65px;background:white;border-bottom:1px solid #e2eae4;
+  display:flex;align-items:center;padding:0 22px;gap:12px;
+}
+.topbar strong {font-size:15px}
+.status {margin-left:auto;color:#28734d;font-size:12px}
+.content {
+  flex:1;overflow:auto;display:flex;flex-direction:column;
+  align-items:center;padding:35px 18px 20px;
+}
+.welcome {text-align:center;margin:auto 0 30px;max-width:620px}
+.biglogo {
+  width:66px;height:66px;border-radius:21px;
+  background:var(--green);color:white;display:grid;
+  place-items:center;margin:auto auto 20px;
+  font-size:21px;font-weight:800;
+}
+h1 {font-size:32px;margin:0 0 9px}
+.subtitle {color:var(--muted);font-size:15px;line-height:1.6}
+.suggestions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin-top:27px;text-align:left;
+}
+.suggestion {
+  border:1px solid #dce7df;background:white;
+  border-radius:13px;padding:15px;cursor:pointer;
+  color:var(--text);font-size:13px;line-height:1.5;
+}
+.suggestion:hover {border-color:#6a9a7b;background:#f0f7f2}
+.suggestion b {display:block;margin-bottom:4px}
+.messages {width:100%;max-width:760px;display:flex;flex-direction:column;gap:17px}
+.message {max-width:85%;padding:14px 17px;border-radius:16px;font-size:14px;line-height:1.65;white-space:pre-wrap}
+.user {align-self:flex-end;background:#dceee2;border-bottom-right-radius:4px}
+.bot {align-self:flex-start;background:white;border:1px solid #e3ebe5;border-bottom-left-radius:4px}
+.input-area {width:100%;max-width:760px;margin-top:auto;padding-top:20px}
+.inputbox {
+  display:flex;align-items:flex-end;gap:10px;
+  padding:10px 12px;background:white;
+  border:1px solid #d6e2d9;border-radius:16px;
+  box-shadow:0 4px 15px #173b2510;
+}
+textarea {
+  border:0;outline:0;resize:none;flex:1;
+  font:15px inherit;font-size:15px;
+  min-height:34px;max-height:120px;
+  padding:8px;color:var(--text);background:transparent;
+}
+.send {
+  border:0;background:var(--green);color:white;
+  border-radius:11px;width:39px;height:39px;
+  font-size:19px;cursor:pointer;
+}
+.send:hover {background:var(--green2)}
+.note {font-size:10px;text-align:center;color:#87958b;margin-top:10px}
+.mobile-menu {display:none;background:none;border:0;font-size:22px}
+@media(max-width:700px) {
+ .sidebar {position:fixed;z-index:5;left:-280px;top:0;bottom:0;transition:.2s}
+ .sidebar.open {left:0}
+ .mobile-menu {display:block}
+ .content {padding:25px 14px 15px}
+ h1 {font-size:27px}
+ .suggestions {grid-template-columns:1fr}
+ .message {max-width:94%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="logo">WSHS</div>
+  <div><h2>Wynnum AI</h2><small>School assistant</small></div>
+ </div>
+ <button class="new" onclick="newChat()">＋ &nbsp; New chat</button>
+ <div class="section">YOUR WORKSPACE</div>
+ <div class="nav active" onclick="newChat()">◈ &nbsp; AI Chat</div>
+ <div class="nav" onclick="tool('Study Mode')">📚 &nbsp; Study Mode</div>
+ <div class="nav" onclick="tool('Maths Helper')">∑ &nbsp; Maths Helper</div>
+ <div class="nav" onclick="tool('Writing Assistant')">✎ &nbsp; Writing Assistant</div>
+ <div class="nav" onclick="tool('Science Helper')">⚗ &nbsp; Science Helper</div>
+ <div class="nav" onclick="tool('Quiz Creator')">☷ &nbsp; Quiz Creator</div>
+ <div class="sidebar-bottom">Wynnum AI<br><br>Independent prototype<br>Not an official school service</div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+  <strong>Wynnum AI</strong>
+  <span class="status">● Preview version</span>
+ </header>
+
+ <section class="content" id="content">
+  <div class="welcome" id="welcome">
+   <div class="biglogo">W</div>
+   <h1>Welcome to Wynnum AI</h1>
+   <div class="subtitle">Your learning companion.<br>What would you like to learn today?</div>
+   <div class="suggestions">
+    <button class="suggestion" onclick="ask('Help me understand a difficult maths topic')"><b>∑ Maths help</b>Understand difficult maths topics</button>
+    <button class="suggestion" onclick="ask('Help me study for an upcoming test')"><b>📚 Study assistant</b>Prepare for your next test</button>
+    <button class="suggestion" onclick="ask('Help me improve my writing')"><b>✎ Writing help</b>Improve essays and assignments</button>
+    <button class="suggestion" onclick="ask('Explain a science topic to me')"><b>⚗ Science help</b>Explore science concepts</button>
+   </div>
+  </div>
+  <div class="messages" id="messages"></div>
+
+  <div class="input-area">
+   <div class="inputbox">
+    <textarea id="prompt" placeholder="Ask Wynnum AI anything..." rows="1"
+    onkeydown="handleKey(event)"></textarea>
+    <button class="send" onclick="sendMessage()">↑</button>
+   </div>
+   <div class="note">Wynnum AI can make mistakes. Check important information.</div>
+  </div>
+ </section>
+</main>
+</div>
+
+<script>
+const messages=document.getElementById('messages');
+const welcome=document.getElementById('welcome');
+const input=document.getElementById('prompt');
+
+function addMessage(text,type) {
+ const div=document.createElement('div');
+ div.className='message '+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ document.getElementById('content').scrollTop=
+ document.getElementById('content').scrollHeight;
+}
+function sendMessage() {
+ const text=input.value.trim();
+ if(!text)return;
+ welcome.style.display='none';
+ addMessage(text,'user');
+ input.value='';
+ addMessage("Thanks for your question! Wynnum AI's real AI connection has not been configured yet. This is the first website preview. We'll connect the AI brain in the next development step.",'bot');
+}
+function ask(text) {
+ input.value=text;
+ sendMessage();
+}
+function newChat() {
+ messages.innerHTML='';
+ welcome.style.display='block';
+ input.value='';
+ document.getElementById('sidebar').classList.remove('open');
+}
+function tool(name) {
+ input.value="Help me using "+name;
+ input.focus();
+ document.getElementById('sidebar').classList.remove('open');
+}
+function toggleMenu() {
+ document.getElementById('sidebar').classList.toggle('open');
+}
+function handleKey(event) {
+ if(event.key==='Enter'&&!event.shiftKey) {
+  event.preventDefault();
+  sendMessage();
+ }
+}
+</script>
+</body>
+</html>
+
